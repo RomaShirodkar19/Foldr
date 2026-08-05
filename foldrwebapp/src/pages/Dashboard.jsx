@@ -1,12 +1,14 @@
 import { UserButton } from "@clerk/react";
-
+import DashboardLayout from "../layout/DashboardLayout";
 
 const Dashboard = () => {
-    return (
-        <div>
-            <UserButton/>
-         </div>   
-            )
-}
+  return (
+    <DashboardLayout>
+      <div>
+        <UserButton />
+      </div>
+    </DashboardLayout>
+  );
+};
 
-export default Dashboard; 
+export default Dashboard;
