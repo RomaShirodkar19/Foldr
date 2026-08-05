@@ -2,15 +2,13 @@ package com.roma.foldrapi.controller;
 
 import com.roma.foldrapi.dto.ProfileDTO;
 import com.roma.foldrapi.service.ProfileService;
+import com.roma.foldrapi.service.UserCreditsService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestHeader;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
@@ -20,15 +18,20 @@ import tools.jackson.databind.ObjectMapper;
 @RequiredArgsConstructor
 public class ClerkWebhookController {
 
-    @Value("${clerk.webhook-secret}")
+    @Value("${clerk.webhook.secret}")
     private String webhookSecret;
 
     private final ProfileService profileService;
 
+    private final UserCreditsService userCreditsService;
+
+    @PostMapping("/clerk")
     public ResponseEntity<?> handleClerkWebhook(@RequestHeader("svix-id") String svixId,
                                                 @RequestHeader("svix-timestamp") String svixTimestamp,
                                                 @RequestHeader("svix-signature") String svixSignature,
                                                 @RequestBody String payload) {
+
+
         try{
             boolean isValid = verifyWebhookSignature(svixId, svixTimestamp, svixSignature, payload);
             if(!isValid) {
@@ -101,6 +104,8 @@ public class ClerkWebhookController {
 
     private void handleUserCreated(JsonNode data) {
         String clerkId = data.path("id").asText();
+
+
         String email ="";
         JsonNode emailAddresses = data.path("email_addresses");
         if(emailAddresses.isArray() && emailAddresses.size() > 0) {
@@ -120,6 +125,8 @@ public class ClerkWebhookController {
                 .build();
 
         profileService.createProfile(newProfile);
+
+        userCreditsService.createInitialCredits(clerkId);
 
 
     }

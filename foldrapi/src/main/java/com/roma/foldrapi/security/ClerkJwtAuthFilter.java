@@ -27,15 +27,20 @@ public class ClerkJwtAuthFilter extends OncePerRequestFilter {
     @Value("${clerk.issuer}")
     private String clerkIssuer;
 
-    private ClerkJwksProvider jwksProvider;
+    private final ClerkJwksProvider jwksProvider;
 
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
 
-        if(request.getRequestURI().contains("/webhooks")) {
+        System.out.println("FILTER HIT: " + request.getRequestURI());
+        if(request.getRequestURI().contains("/webhooks/clerk")) {
+            System.out.println("========== WEBHOOK BYPASS ==========");
             filterChain.doFilter(request, response);
+            return;
         }
+
+        System.out.println("========== NORMAL JWT REQUEST ==========");
 
         String authHeader = request.getHeader("Authorization");
 
