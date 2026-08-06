@@ -69,7 +69,7 @@ const App = () => {
           }
         />
         <Route
-          path="/subscription"
+          path="/subscriptions"
           element={
             <>
               <Show when="signed-in">

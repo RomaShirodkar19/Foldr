@@ -3,5 +3,8 @@
 
 * {
   font-family: 'Outfit', sans-serif;
+  body {
+    @apply bg-[#FFF0E4]/80
+  }
 }
 
