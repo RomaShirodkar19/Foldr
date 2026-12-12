@@ -1,7 +1,13 @@
+import DashboardLayout from "../layout/DashboardLayout";
+
 const Transactions = () => { 
     return (
         <div>
-            <h1>Transactions Page</h1>
+            <DashboardLayout activeMenu="Transactions">
+                <div>
+                    Transactions Content
+                </div>
+            </DashboardLayout>
         </div>
     )
 }

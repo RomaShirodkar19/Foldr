@@ -1,7 +1,13 @@
+import DashboardLayout from "../layout/DashboardLayout";
+
 const Subscription = () => {
     return (
         <div>
-            <h1>Subscription Page</h1>
+            <DashboardLayout activeMenu="Subscription">
+                <div>
+                    Subscription Content
+                </div>
+            </DashboardLayout>
         </div>
     )
 }

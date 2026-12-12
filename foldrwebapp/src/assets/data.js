@@ -1,3 +1,11 @@
+import {
+    LayoutDashboard,
+    Upload,
+    Files,
+    CreditCard,
+    Receipt,
+} from "lucide-react";
+
 export const features = [
   {
     iconName: "Upload",
@@ -145,4 +153,37 @@ export const testimonials = [
       "I use Foldr to back up and share build artifacts with my distributed team. Upload speeds are great and the folder structure just makes sense.",
     rating: 4,
   },
+];
+
+export const SIDE_MENU_DATA = [
+    {
+        id: "01",
+        label: "Dashboard",
+        icon: LayoutDashboard,
+        path: "/dashboard",
+    },
+    {
+        id: "02",
+        label: "Upload",
+        icon: Upload,
+        path: "/upload",
+    },
+    {
+        id: "03",
+        label: "My Files",
+        icon: Files,
+        path: "/my-files",
+    },
+    {
+        id: "04",
+        label: "Subscription",
+        icon: CreditCard,
+        path: "/subscriptions",
+    },
+    {
+        id: "05",
+        label: "Transactions",
+        icon: Receipt,
+        path: "/transactions",
+    },
 ];

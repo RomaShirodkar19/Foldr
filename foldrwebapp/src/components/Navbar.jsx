@@ -2,8 +2,9 @@ import { Menu, X, Folder, Wallet } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Show, UserButton } from "@clerk/react";
+import SideMenu from "./SideMenu";
 
-const Navbar = () => {
+const Navbar = ({ activeMenu }) => {
   const [openSideMenu, setOpenSideMenu] = useState(false);
 
   return (
@@ -11,7 +12,7 @@ const Navbar = () => {
       {/* Left corner - burger menu and title */}
       <div className="flex items-center gap-5">
         <button
-          className="block lg:hidden p-2 rounded-md hover:bg-[#F9F0E0] bg-transition-colors"
+          className="block lg:hidden p-2 rounded-md hover:bg-[#F9F0E0] transition-colors"
           onClick={() => setOpenSideMenu(!openSideMenu)}
         >
           {openSideMenu ? (
@@ -61,7 +62,7 @@ const Navbar = () => {
 
       {openSideMenu && (
         <div className="fixed top-[65px] left-0 right-0 bg-[#007979] text-white lg:hidden z-20">
-          sidemenu bar
+          <SideMenu activeMenu={activeMenu}/>
         </div>
       )}
 

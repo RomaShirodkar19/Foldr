@@ -1,7 +1,13 @@
+import DashboardLayout from "../layout/DashboardLayout";
+
 const MyFiles = () => {
     return (
         <div>
-            <h1>My Files</h1>
+            <DashboardLayout activeMenu="MyFiles">
+                <div>
+                    MyFiles Content
+                </div>
+            </DashboardLayout>
         </div>
     )
 }           
