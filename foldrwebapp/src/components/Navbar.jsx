@@ -1,8 +1,9 @@
-import { Menu, X, Folder, Wallet } from "lucide-react";
+import { Menu, X, Folder } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Show, UserButton } from "@clerk/react";
 import SideMenu from "./SideMenu";
+import CreditsDisplay from "./CreditsDisplay";
 
 const Navbar = ({ activeMenu }) => {
   const [openSideMenu, setOpenSideMenu] = useState(false);
@@ -49,7 +50,7 @@ const Navbar = ({ activeMenu }) => {
       <Show when="signed-in">
         <div className="flex items-center gap-4">
           <Link to="/subscriptions">
-            <Wallet size={20} className="text-[#007979]" strokeWidth={2} />
+            <CreditsDisplay credits={5} />
           </Link>
 
           <div>
